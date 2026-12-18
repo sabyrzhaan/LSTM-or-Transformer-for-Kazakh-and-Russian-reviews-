@@ -60,7 +60,7 @@ Total: 670 reviews. Places: entertainment, clothing, cafes, clinics, shops, hote
 ## Reproducibility
 
 ```bash
-python check_leakage.py   # needs dataset_full.csv locally (not published)
+python check_leakage.py  
 ```
 
 Training code, seeds, library versions and results will be added in this repository.
