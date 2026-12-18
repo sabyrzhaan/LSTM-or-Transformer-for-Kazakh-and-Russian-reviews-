@@ -57,13 +57,22 @@ Total: 670 reviews. Places: entertainment, clothing, cafes, clinics, shops, hote
 - Personal data removed: author names are replaced by anonymous ids (never published), staff and doctor names by `[NAME]`, phones by `[PHONE]`, addresses by `[ADDRESS]`. Official replies from businesses were not collected.
 - No synthetic data. No text from the training sources appears in the test set.
 
+## Results (test set, mean ± std over seeds 0, 1, 2)
+
+| Model | Accuracy | Macro-F1 |
+|---|---|---|
+| LSTM (from scratch) | 0.417 ± 0.031 | 0.385 ± 0.024 |
+| mBERT (fine-tuned, max length 64) | 0.472 ± 0.029 | 0.436 ± 0.019 |
+
+Per language (accuracy): kk (n=26) LSTM 0.295 / BERT 0.538; ru (n=142) LSTM 0.432 / BERT 0.465. `mixed` has only 8 test examples, so it is analysed through examples in `errors_bert.csv` / `errors_lstm.csv`, not scored.
+Max sequence length (val macro-F1, seed 0): 64 → 0.516, 128 → 0.488, 256 → 0.494 (no benefit from longer input).
+
 ## Reproducibility
 
-```bash
-python check_leakage.py  
-```
-
-Training code, seeds, library versions and results will be added in this repository.
+1. Open `final_project.ipynb` in Google Colab, select a T4 GPU, Runtime → Run all. The notebook clones this repository for the data.
+2. Seeds: 0, 1, 2. Versions in the reported run: Python 3.13, torch 2.14.1+cu130, transformers 5.24.1, scikit-learn 1.6.1.
+3. Outputs: `experiment_log.csv`, `main_results.csv`, `loss_curves.png`, `confusion_matrices.png`, `errors_*.csv`.
+4. Leakage check (needs the full private table with author ids): `python check_leakage.py`.
 
 ## AI-use statement
 
